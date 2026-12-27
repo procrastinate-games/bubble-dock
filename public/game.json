@@ -1,29 +1,27 @@
 {
   "schemaVersion": 1,
-  "slug": "game-template",
-  "status": "draft",
-  "title": "Your game title",
-  "shortDescription": "A short invitation to play.",
-  "description": "Describe the player, goal, and main challenge in two or three sentences.",
+  "slug": "bubble-dock",
+  "status": "published",
+  "title": "Bubble Dock",
+  "shortDescription": "Take the helm of a toy tug and match eight floating capsules to their docks.",
+  "description": "Steer a little tugboat around a toy harbor and push each floating capsule to the dock with the same symbol. Ride the currents, bank shots off the bumpers and rescue stranded cargo. Clear all eight in 90 seconds to earn a bonus for the time left.",
   "primaryCategory": "Casual",
-  "categories": [
-    "Casual"
-  ],
-  "dimension": "2D",
+  "categories": ["Casual", "Arcade"],
+  "dimension": "3D",
   "controls": [
-    "Describe keyboard controls.",
-    "Describe touch controls."
+    "Steer with WASD or the arrow keys. Press Escape or P to pause.",
+    "Drag anywhere on the water with a finger or mouse to steer. Release to slow down.",
+    "Choose Rescue to bring the tug and remaining cargo back into open water. Restart from the pause menu."
   ],
   "languages": "English, Russian",
-  "saveNote": "Describe what is saved locally.",
-  "coverAlt": "Describe the game cover.",
-  "accent": "lime",
+  "saveNote": "Your best score, language and sound preference are saved locally.",
+  "cloudSaveKeys": ["pg:bubble-dock:*"],
+  "coverAlt": "A red toy tug nudges a golden star capsule toward its matching dock beside a striped lighthouse.",
+  "accent": "coral",
   "startQuery": "",
   "featured": false,
   "showSource": false,
-  "supportedDevices": [
-    "desktop",
-    "mobile"
-  ],
-  "useCustomDomain": true
+  "supportedDevices": ["desktop", "mobile"],
+  "useCustomDomain": true,
+  "lastModified": "2026-12-27"
 }

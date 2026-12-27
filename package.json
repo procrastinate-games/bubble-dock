@@ -1,0 +1,23 @@
+{
+  "name": "bubble-dock",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node tests/browser.js",
+    "cover": "node tests/cover.js",
+    "test:route": "node tests/route.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/nunito": "^6.0.0",
+    "three": "^0.183.2"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "vite": "^7.3.1"
+  }
+}

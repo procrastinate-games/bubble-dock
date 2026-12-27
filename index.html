@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
+    />
+    <link rel="icon" href="data:," />
+    <title>Bubble Dock</title>
+  </head>
+  <body>
+    <canvas id="water"></canvas>
+    <main id="app">
+      <div id="hud" hidden>
+        <div id="bar">
+          <strong id="cargo"></strong><strong id="time"></strong
+          ><button id="pause">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 5v14M16 5v14" stroke-width="5" />
+            </svg>
+          </button>
+        </div>
+        <div id="toast" role="status"></div>
+        <button id="rescue">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <circle cx="12" cy="12" r="5" />
+            <path d="M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3" /></svg
+          ><span></span>
+        </button>
+      </div>
+      <div id="stick" hidden><div></div></div>
+      <section id="menu">
+        <header>
+          <button id="sound">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor" />
+              <path id="waves" d="M16 8q3 4 0 8m3-11q5 7 0 14" />
+            </svg>
+          </button>
+          <button
+            id="lang"
+            aria-label="Language / Язык"
+            aria-controls="choices"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <ellipse cx="12" cy="12" rx="4" ry="10" />
+              <path d="M2 12h20" /></svg
+            ><span>EN</span>
+          </button>
+          <div id="choices" hidden>
+            <button id="en" lang="en">English</button
+            ><button id="ru" lang="ru">Русский</button>
+          </div>
+        </header>
+        <div id="panel">
+          <h1></h1>
+          <p id="hint"></p>
+          <button id="go"></button>
+          <button id="restart"></button>
+          <p id="controls"></p>
+          <div id="best"></div>
+        </div>
+        <small id="version"></small>
+      </section>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

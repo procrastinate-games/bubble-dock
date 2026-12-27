@@ -1,26 +1,19 @@
-# Make a new game
+# Bubble Dock
 
-1. Choose **Use this template → Create a new repository**, select **procrastinate-games**, make it public, and name it with a kebab-case game slug.
-2. Install the skill in the new repository: `npx skills add playableintelligence/game-creator` (optionally `-a claude-code`, `-a codex` or another agent).
-3. Ask your AI: “Make a game about X”. It follows `AGENTS.md`, [GAME-CREATOR.md](GAME-CREATOR.md), and [LOCALIZATION.md](LOCALIZATION.md): plans the game with you, builds it in English and Russian with a globe language selector, fills the English catalog text in `public/game.json` and sets `status` to `published`.
-4. Push to `main`. The shared [game-publisher](https://github.com/procrastinate-games/game-publisher) workflow tests, builds and publishes it, then refreshes the portal automatically.
+A 90-second, single-player 3D harbor game for [Games to Procrastinate To](https://procrastinate.games/).
 
-Your game URL is `https://<repository-name>.procrastinate.games/`. See **Actions → Publish game** for progress. No per-game Cloudflare setup or tokens are needed.
+![A toy tug pushing a star capsule](public/cover.webp)
 
-The template contains no game code: the skill scaffolds the engine it picks with you (canvas, Phaser, Three.js, DOM…). Until then `status` is `draft` and CI only checks `public/game.json`. `hidden` publishes a game without a portal card. Include a 960×600 `public/cover.webp`; otherwise the portal captures the running game.
+Steer with arrows, WASD or a drag on the water. Push each capsule into the dock with the same symbol. Aim a little upstream or bounce off the piers. Rescue returns the tug and undelivered cargo to open water. Press Escape or P to pause, or use the pause button to restart. Each delivery earns 100 points. Dock all eight and each full second left adds 10 points.
 
-Every new game starts in **English** on a fresh launch and offers **English / Русский** through a visible **globe language button** in its main menu and in-game pause/settings menu. Remember the player's choice across reloads and new runs without resetting game progress. Both languages cover the entire player-facing experience and meet the **same quality standard** for natural language, clarity and the game's intended style/humor. Edit while writing; check all text before the first release, then focus later reviews on changes and affected context. See [the full language and editorial standard](LOCALIZATION.md). Only these two languages are required for now.
+Fresh launches use English. The globe switches between English and Russian. Language, mute and best score are saved separately under `pg:bubble-dock:`. The game works without storage.
 
-The template's draft catalog is a placeholder. Set `languages` to `English, Russian` for a published game only after both versions have been implemented and verified; catalog prose itself stays in English.
+## Local run
 
-Keep `useCustomDomain: true` in `public/game.json`. The shared publisher creates the Workers Custom Domain and verifies HTTPS before refreshing the portal. Worker names stay `pg-<slug>` and workers.dev remains available. Do not manually add per-game DNS records or a second deploy workflow. Existing games without this flag keep their current origins; changing an existing origin requires an explicit migration decision.
+Use Node 24 and npm. Run `npm ci`, then `npm run dev`. For a static build run `npm run build` and `npm run preview`. Open the printed HTTP address. WebGL 2 is required.
 
-Do not copy a platform game list into game instructions. Read the live catalog at https://procrastinate.games/catalog-manifest.json and verify game details with its live game.json.
+## Verification
 
-## One source of platform rules
+Run `npm test` and `npm run build`. Run `npm run test:browser` and `npm run test:route` against the built game. Both use a local Chromium or Google Chrome executable. Set CHROME_PATH when it lives outside /usr/bin. Screenshots go to test-results/. Use `npm run cover` to render the text-free 960×600 cover from the Three.js scene.
 
-Edit shared policy in [PLATFORM.md](PLATFORM.md), with [localization](LOCALIZATION.md) and [versioning](VERSIONING.md) standards in this same repository. Each game's AGENTS.md loads the current central policy at session start, pinned to one resolved commit for that session, then applies its local architecture and approved exceptions. Template descendants do not sync themselves; this loader is the bridge. Agents report unavailable policy access rather than claiming an automatic sync occurred.
-
-Public game updates require a semantic version and a 1–3 bullet CHANGELOG entry, tied to the deployed commit; pushing directly to main remains supported. See [VERSIONING.md](VERSIONING.md). Documentation-only work does not create a game release. [TODO.md](TODO.md) tracks existing-game adoption and the remaining publisher/portal/feedback integration.
-
-Browse the collection at [Games to Procrastinate To](https://procrastinate.games/). Keep this link in each generated game README. The shared publisher supplies SEO metadata and sitemaps for published games; see PLATFORM.md.
+The shared Game Publisher v8 workflow handles deployment, SEO and cloud-save integration. Draft status skips deployment. See docs/STATE.md for the release state and public/licenses for third-party notices.

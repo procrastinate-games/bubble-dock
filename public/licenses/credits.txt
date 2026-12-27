@@ -1,0 +1,6 @@
+Bubble Dock
+
+All tug, cargo, lighthouse, dock and island models, symbols, shaders, icons and effects were made for this game. The cover is an in-engine render. No third-party art packs are used.
+Harbor theme — original instrumental generated for Bubble Dock using OpenAI Sound. Encoded locally to MP3. Game sound effects use original Web Audio synthesis.
+Three.js including addons — MIT. See Three-MIT.txt.
+Nunito Variable from Fontsource — SIL Open Font License 1.1. See Nunito-OFL.txt.
